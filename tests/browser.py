@@ -96,8 +96,14 @@ with sync_playwright() as runner:
     fill('m','6,65');details('Рекомендации')
     assert field('table').is_visible()
     reference=page.locator('#k-table').locator('..')
-    assert reference.locator('table').count()==2 and reference.locator('p').count()==2 and reference.locator('a').count()==0
+    assert reference.locator('table').count()==2 and reference.locator('p').count()==3 and reference.locator('a').count()==0
     assert all(x in reference.inner_text() for x in ['0,53655', '1,00604', '1,34138'])
+    assert 'KCl 4%, мл/ч' in field('icu-table').inner_text()
+    assert field('icu-table').locator('tr').nth(1).inner_text().endswith('0,2')
+    select('table-weight','50')
+    assert field('icu-table').locator('tr').nth(1).inner_text().endswith('9')
+    assert field('icu-table').locator('tr').nth(5).inner_text().endswith('47')
+    assert field('m').input_value()=='6,65'
     assert page.locator('#panel-k summary',has_text='Рекомендации').count()==1
     assert page.locator('.k-dose-help summary').bounding_box()['y'] > field('target').bounding_box()['y']
     details('Рекомендации');assert not field('table').is_visible()
