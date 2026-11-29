@@ -498,8 +498,8 @@ const Potassium = (() => {
   options(el('table-weight'),referenceWeights.map(value=>({value,label:f(value)+' кг'})),1);
   function renderReferenceTable() {
     const index=referenceWeights.indexOf(Number(val('table-weight')));
-    el('icu-table').innerHTML='<tr><th scope="col">Калий крови, ммоль/л</th><th scope="col">KCl 4%, мл/ч</th></tr>'+
-      referenceRows.map(([band,values])=>'<tr><th scope="row">'+esc(band)+'</th><td>'+f(values[index],1)+'</td></tr>').join('');
+    el('icu-table').innerHTML='<tr><th scope="col">Калий крови<br>ммоль/л</th><th scope="col">Доза<br>ммоль/кг/ч</th><th scope="col">KCl 4%<br>мл/ч</th></tr>'+
+      referenceRows.map(([band,values],row)=>'<tr><th scope="row">'+esc(band)+'</th><td>'+doseLabel(K.icuBands[K.icuBands.length-1-row][1])+'</td><td>'+f(values[index],1)+'</td></tr>').join('');
   }
   el('table-weight').addEventListener('change',renderReferenceTable);
   renderReferenceTable();

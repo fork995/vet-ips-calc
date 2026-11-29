@@ -98,7 +98,8 @@ with sync_playwright() as runner:
     reference=page.locator('#k-table').locator('..')
     assert reference.locator('table').count()==2 and reference.locator('p').count()==3 and reference.locator('a').count()==0
     assert all(x in reference.inner_text() for x in ['0,53655', '1,00604', '1,34138'])
-    assert 'KCl 4%, мл/ч' in field('icu-table').inner_text()
+    assert 'ммоль/кг/ч' in field('icu-table').inner_text()
+    assert [row.locator('td').nth(0).inner_text() for row in field('icu-table').locator('tr').all()[1:]] == ['0,10','0,20','0,30','0,40','0,50']
     assert field('icu-table').locator('tr').nth(1).inner_text().endswith('0,2')
     select('table-weight','50')
     assert field('icu-table').locator('tr').nth(1).inner_text().endswith('9')
