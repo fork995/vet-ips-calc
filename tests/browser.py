@@ -30,84 +30,76 @@ with sync_playwright() as runner:
     fill('m','6,65'); fill('k','3,25')
     assert field('icu').get_attribute('aria-pressed')=='true'
     assert field('target').input_value()=='0.20' and 'Таблица ОРИТ' in text('guide')
-    click('#k-check');fill('vk','15');fill('vn','15');select('q','5')
-    assert '690,6' in text('result') and 'ОРИТ на +0,001' in text('messages')
-    assert field('result').locator('b.kerror').is_visible()
-    click('#k-report');page.wait_for_function("document.querySelector('#k-feedback').textContent.includes('скопирован')")
-    copied=page.evaluate('navigator.clipboard.readText()')
-    assert all(x in copied for x in ['Таблица ОРИТ','Расчётная осмолярность','600 мОсм/л','лимите 60','ОРИТ на +'])
-    click('#k-aaha')
-    assert '0,10–0,15' in text('guide') and 'выше диапазона AAHA' in text('messages')
-    assert all(field(k).input_value()==v for k,v in [('m','6,65'),('k','3,25'),('percent','4'),('access','ПВК'),('q','5'),('vk','15'),('vn','15')])
-    click('#k-plan');select('q','12')
-    assert '17,93' in text('result') and field('copy').is_disabled()
+    assert field('hours').input_value()=='6'
+    assert field('needed').inner_text()=='14,87 мл'
+    assert page.locator('[data-ratio="1"]').get_attribute('aria-pressed')=='true'
+    for key in ['plan','check','volume','method','step','q','manualQ','confirm','report']:
+        assert field(key).count()==0
+    def clipboard():
+        click('#k-copy')
+        page.wait_for_function("document.querySelector('#k-feedback').textContent.includes('скопирован')")
+        return page.evaluate('navigator.clipboard.readText()')
+    def ratio(i): click(f'[data-ratio="{i}"]')
     for width in [320,360,375,390,430,520,1200]:
         page.set_viewport_size({'width':width,'height':844})
         for protocol in ['icu','aaha']:
             click('#k-'+protocol)
-            for review in [False,True]:
-                click('#k-check' if review else '#k-plan')
-                if review:
-                    fill('vk','15');fill('vn','15');select('q','5')
-                else: select('q','25' if protocol=='icu' else '12')
+            need=text('needed')
+            dose=field('target').input_value()
+            for i in range(1,5):
+                ratio(i)
+                assert field('target').input_value()==dose and text('needed')==need and field('hours').input_value()=='6'
                 assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-                rects=page.locator('.navcard').evaluate_all('(xs)=>xs.map(x=>[x.offsetWidth,x.offsetHeight])')
-                assert all(abs(w-rects[0][0])<=1 and h==rects[0][1] for w,h in rects)
+                for selector in ['.navcard','#k-ratios button']:
+                    rects=page.locator(selector).evaluate_all('(xs)=>xs.map(x=>[x.offsetWidth,x.offsetHeight,x.offsetTop])')
+                    assert all(abs(w-rects[0][0])<=1 and [h,y]==rects[0][1:] for w,h,y in rects)
                 a,b=[field(x).bounding_box() for x in ['access','percent']]
                 assert all(abs(a[k]-b[k])<=1 for k in ['y','height','width'])
-                assert all(page.locator('.navcard').evaluate_all('(xs)=>xs.map(x=>x.scrollWidth<=x.clientWidth && x.scrollHeight<=x.clientHeight)'))
-                if width==390 and protocol=='icu' and os.getenv('CAPTURE'):
-                    page.screenshot(path=root/'screenshots'/('review.png' if review else 'plan.png'),full_page=True)
-                if review: assert 'лимите 60' in text('messages') and ('выше диапазона' if protocol=='aaha' else 'ОРИТ на +') in text('messages')
-    fill('planned','5')
-    assert 'расходится' in text('messages')
+                if protocol=='icu':
+                    assert ['4,96','7,44','9,92','12,39'][i-1]+' мл/ч' in text('result')
+                    assert 'вне ориентира' not in text('messages')
+        if width==390 and os.getenv('CAPTURE'):
+            click('#k-icu');ratio(1)
+            page.screenshot(path=root/'screenshots'/'review.png',full_page=True)
+    click('#k-icu');ratio(1)
+    assert field('result').locator('.kerror').count()==2
+    failed=clipboard()
+    assert failed.startswith('ПРЕВЫШЕНИЕ ЛИМИТОВ') and 'НЕ ДЛЯ НАЗНАЧЕНИЯ' in failed
+    assert 'лимит осмолярности' in failed and 'лимит концентрации' in failed
     select('access','ЦВК')
-    assert 'задайте предел' in text('messages') and '268,28' in text('result')
-    fill('limit','300')
-    assert 'задайте предел осмолярности' in text('messages')
-    fill('osm-limit','700')
-    assert 'задайте предел' not in text('messages')
-    select('access','ПВК');click('#k-plan');select('q','12')
-    assert field('m').input_value()=='6,65'
-    details('Расширенные');fill('upper','5,5');select('renal','Оценены, диурез сохранён')
-    details('Подтверждения')
-    def confirm():
-        for i in range(6):field('ok'+str(i)).check()
-    confirm();assert field('copy').is_enabled()
-    click('#k-copy');page.wait_for_function("document.querySelector('#k-feedback').textContent.includes('скопирован')")
-    copied=page.evaluate('navigator.clipboard.readText()')
-    assert copied.startswith('Коррекция гипокалиемии') and 'AAHA 2024' in copied and 'Расчётная осмолярность' in copied
-    fill('extra','4');confirm();assert field('copy').is_disabled() and field('report').is_visible()
-    click('#k-report');page.wait_for_function("document.querySelector('#k-feedback').textContent.includes('скопирован')")
-    copied=page.evaluate('navigator.clipboard.readText()')
-    assert copied.startswith('Отчёт проверки') and 'превышает 0,50' in copied
-    fill('extra','0');select('renal','Олигурия');confirm();assert field('copy').is_disabled()
-    fill('k','2,55');assert field('target').input_value()=='' and 'соседних' in text('guide')
-    fill('k','4');assert field('target').input_value()==''
-    field('maintenance').check();assert field('target').input_value()=='0.05'
-    fill('k','6');field('maintenance').check();assert 'референса' in text('messages')
-    fill('k','3,25');select('method','ratio');select('ratio','auto');fill('maxFlow','5')
-    assert 'невозможно подобрать' in text('messages')
-    details('Рекомендации и референсы');assert field('table').is_visible()
-    select('method','rate');details('Как получен');assert field('work').locator('.kfrac').count()>0
-    click('#k-icu');fill('k','3,51')
-    assert field('target').input_value()==''
-    field('maintenance').check();assert field('target').input_value()=='0.10'
-    fill('k','3,25');select('access','ЦВК');fill('limit','300');fill('osm-limit','450')
-    fill('maxFlow','30');select('renal','Оценены, диурез сохранён')
-    select('method','ratio');select('ratio','1');confirm()
-    assert field('copy').is_disabled() and '450 мОсм/л' in text('messages')
-    fill('osm-limit','700');confirm();assert field('copy').is_enabled()
-    click('#k-aaha');assert field('copy').is_disabled()
-    fill('stock-osm','1600');fill('saline-osm','310')
+    assert text('needed')=='14,87 мл' and 'Задайте лимит осмолярности' in text('messages')
+    assert clipboard().startswith('ОГРАНИЧЕНИЯ НЕ ПОДТВЕРЖДЕНЫ')
+    details('Расширенные')
+    fill('limit','300');fill('osm-limit','700')
+    assert 'Математические проверки пройдены' in text('messages')
+    assert clipboard().startswith('Математический расчёт')
+    ratio(4)
+    if os.getenv('CAPTURE'):
+        page.set_viewport_size({'width':390,'height':844})
+        details('Расширенные');page.screenshot(path=root/'screenshots'/'plan.png',full_page=True);details('Расширенные')
+    fill('parallel','2');fill('maxFlow','14');fill('extra','3')
+    assert 'суммарной дозы' in text('messages') and 'лимит жидкости' in text('messages')
+    assert 'ПРЕВЫШЕНИЕ ЛИМИТОВ' in clipboard()
+    fill('extra','0');fill('parallel','0');fill('maxFlow','')
+    fill('stock-osm','1600');fill('saline-osm','310');ratio(1)
     assert '955 мОсм/л' in text('result')
     select('percent','10');assert field('stock-osm').input_value()==''
+    click('#k-aaha');fill('k','2,55')
+    assert field('target').input_value()=='' and field('copy').is_disabled()
+    assert '0,30–0,40' in text('guide') and '0,20–0,25' in text('guide')
+    select('target','0.25');assert field('copy').is_enabled()
+    fill('k','4');assert field('target').input_value()==''
+    field('maintenance').check();assert field('target').input_value()=='0.05'
+    fill('upper','3,9');assert 'выше лабораторного' in text('messages')
+    fill('m','0');assert field('copy').is_disabled() and text('needed')=='—'
+    fill('m','6,65');details('Рекомендации и референсы')
+    assert field('table').is_visible() and 'болюсно' in page.locator('#panel-k details[open]').all_inner_texts()[-1]
+    details('Как получен');assert field('work').locator('.kfrac').count()>0
     context.set_offline(True)
     saved=context.new_page()
     saved.set_content((root/'index.html').read_text())
     saved.click('[data-tab=k]');saved.fill('#k-m','6,65');saved.fill('#k-k','3,25')
-    assert 'Таблица ОРИТ' in saved.locator('#k-guide').inner_text()
-    saved.click('#k-aaha')
-    assert '17,93' in saved.locator('#k-result').inner_text()
+    saved.click('[data-ratio="4"]')
+    assert '12,39 мл/ч' in saved.locator('#k-result').inner_text()
     assert not exceptions,exceptions
-    print('PASS: three legacy modules, seven widths × two modes × two protocols, access, confirmation, clinical limits, offline HTML.')
+    print('PASS: three legacy modules, seven widths × two protocols × four dilutions, limits, clipboard, offline HTML.')

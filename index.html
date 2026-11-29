@@ -71,13 +71,13 @@
 .kg,.kstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px}
 .kf{display:flex;flex-direction:column;justify-content:flex-end;margin-bottom:7px;min-width:0}
 #panel-k .kf label{font-size:12px}#panel-k .kf input,#panel-k select{height:46px;font-size:16px;color:#eef3f5}
-#panel-k .result,#k-guide{background:#2b2339;border:1px solid #594674;color:#f4edff;border-radius:14px;padding:14px;margin:10px 0}
+#panel-k .result{background:#2b2339;border:1px solid #594674;color:#f4edff;border-radius:14px;padding:14px;margin:10px 0}
 #panel-k .result-top,#panel-k small,#panel-k .kstats span{color:#b4a7c7}
 #panel-k .volume-row strong{font-size:29px;white-space:normal}
 .kstats span,.kstats b{display:block}.kstats span{font-size:11px}.kstats b{font-size:14px}
 .kbar{height:7px;background:#61566c;border-radius:8px;position:relative;margin:10px 0 14px}
 .kbar i{position:absolute;height:100%;background:#c4a4f5;border-radius:4px}.kbar em{position:absolute;height:13px;width:3px;background:white;top:-3px;transform:translateX(-50%)}
-#panel-k .copy:enabled{background:#c4a4f5;color:#261a36}#panel-k #k-report{background:#372b48;color:#f4edff}
+#panel-k .copy:enabled{background:#c4a4f5;color:#261a36}
 .kwarn,.kerror,.kgood{font-size:13px;line-height:1.5}.kwarn{color:#f2bc78}.kerror{color:#ff9d92}.kgood{color:#77c4a5}
 #panel-k .kcheck{display:flex;align-items:center;flex-wrap:nowrap;justify-content:flex-start;min-height:44px}.kcheck input{flex:none;accent-color:#c4a4f5}
 #panel-k a{color:#c4a4f5}#panel-k th,#panel-k td{text-align:left;padding:3px 6px}.kfrac{display:inline-grid;vertical-align:middle;text-align:center}.kfrac span:first-child{border-bottom:1px solid}
@@ -93,46 +93,44 @@
 <section class="result" aria-label="Результат расчёта" aria-live="polite" aria-atomic="true"><div class="result-top"><span>ПРИГОТОВЛЕНИЕ СМЕСИ</span><span class="dot" aria-hidden="true"></span></div><div id="result"></div><p id="warning" class="warning" hidden></p></section>
 <button id="copy" class="copy">Скопировать расчёт <span aria-hidden="true">↗</span></button><p id="copy-status" role="status"></p>
 <details id="calculation-details"><summary>Как получен расчёт</summary><div id="calculation-steps" class="reference" aria-live="polite"></div></details>
-<footer>Без сервера · для офлайн-доступа сохраните страницу</footer></div><section id="panel-rer" class="panel newpanel orange"><h2>Энтеральное питание · RER</h2><div class="grid"><div class="weight-row"><label for="nut-kind">Вид животного</label><select id="nut-kind"><option value="cat">Кошка</option><option value="dog">Собака</option></select></div><div class="weight-row"><label for="nut-weight">Масса, кг</label><input type="text" inputmode="decimal" value="4" id="nut-weight"></div></div><div class="grid"><div class="weight-row"><label for="nut-goal">Цель, % RER</label><select id="nut-goal"><option value="20" >20%</option><option value="25" >25%</option><option value="30" >30%</option><option value="50" >50%</option><option value="75" >75%</option><option value="80" >80%</option><option value="90" >90%</option><option value="100" selected>100%</option></select></div><div class="weight-row"><label for="nut-interval">Интервал ЭП</label><select id="nut-interval"><option value="2" >Каждые 2 ч</option><option value="4" >Каждые 4 ч</option><option value="6" >Каждые 6 ч</option><option value="8" selected>Каждые 8 ч</option><option value="12" >Каждые 12 ч</option></select></div></div><div class="weight-row"><label for="nut-food">Влажный корм Farmina Vet Life</label><select id="nut-food"></select></div><div class="result"><div class="result-top">РАЦИОН ЭП</div><div id="rer-out"></div></div><details><summary>Как получен расчёт</summary><div id="rer-details" class="reference"></div></details></section><section id="panel-k" class="panel"><div class="mode"><button id="k-plan" aria-pressed="true">Расчёт инфузии</button><button id="k-check" aria-pressed="false">Проверка назначения</button></div>
-<div class="mode" role="group" aria-label="Протокол расчёта">
-  <button type="button" id="k-icu" aria-pressed="true">Таблица ОРИТ</button>
-  <button type="button" id="k-aaha" aria-pressed="false">AAHA 2024</button>
-</div><div class="kg"><div class="kf"><label for="k-m">Масса пациента, кг</label><input type="text" inputmode="decimal" id="k-m" value="" placeholder=""></div>
-<div class="kf"><label for="k-k">Калий крови, ммоль/л</label><input type="text" inputmode="decimal" id="k-k" value="" placeholder=""></div>
+<footer>Без сервера · для офлайн-доступа сохраните страницу</footer></div><section id="panel-rer" class="panel newpanel orange"><h2>Энтеральное питание · RER</h2><div class="grid"><div class="weight-row"><label for="nut-kind">Вид животного</label><select id="nut-kind"><option value="cat">Кошка</option><option value="dog">Собака</option></select></div><div class="weight-row"><label for="nut-weight">Масса, кг</label><input type="text" inputmode="decimal" value="4" id="nut-weight"></div></div><div class="grid"><div class="weight-row"><label for="nut-goal">Цель, % RER</label><select id="nut-goal"><option value="20" >20%</option><option value="25" >25%</option><option value="30" >30%</option><option value="50" >50%</option><option value="75" >75%</option><option value="80" >80%</option><option value="90" >90%</option><option value="100" selected>100%</option></select></div><div class="weight-row"><label for="nut-interval">Интервал ЭП</label><select id="nut-interval"><option value="2" >Каждые 2 ч</option><option value="4" >Каждые 4 ч</option><option value="6" >Каждые 6 ч</option><option value="8" selected>Каждые 8 ч</option><option value="12" >Каждые 12 ч</option></select></div></div><div class="weight-row"><label for="nut-food">Влажный корм Farmina Vet Life</label><select id="nut-food"></select></div><div class="result"><div class="result-top">РАЦИОН ЭП</div><div id="rer-out"></div></div><details><summary>Как получен расчёт</summary><div id="rer-details" class="reference"></div></details></section><section id="panel-k" class="panel">
+<div aria-label="Протокол расчёта" class="mode" role="group">
+<button aria-pressed="true" id="k-icu" type="button">Таблица ОРИТ</button>
+<button aria-pressed="false" id="k-aaha" type="button">AAHA 2024</button>
+</div>
+<div class="kg">
+<div class="kf"><label for="k-m">Масса пациента, кг</label><input id="k-m" inputmode="decimal" placeholder="" type="text" value=""/></div>
+<div class="kf"><label for="k-k">Калий крови, ммоль/л</label><input id="k-k" inputmode="decimal" placeholder="" type="text" value=""/></div>
 <div class="kf"><label for="k-percent">Концентрация KCl</label><select id="k-percent"><option value="4">4%</option><option value="7.5">7,5%</option><option value="10">10%</option></select></div>
 <div class="kf"><label for="k-access">Венозный доступ</label><select id="k-access"><option value="ПВК">ПВК</option><option value="ЦВК">ЦВК</option></select></div>
+<div class="kf"><label for="k-target">Доза, ммоль/кг/ч</label><select id="k-target"><option selected="" value="">Выберите</option><option value="0.01">0,01</option><option value="0.02">0,02</option><option value="0.03">0,03</option><option value="0.04">0,04</option><option value="0.05">0,05</option><option value="0.06">0,06</option><option value="0.07">0,07</option><option value="0.08">0,08</option><option value="0.09">0,09</option><option value="0.10">0,10</option><option value="0.11">0,11</option><option value="0.12">0,12</option><option value="0.13">0,13</option><option value="0.14">0,14</option><option value="0.15">0,15</option><option value="0.16">0,16</option><option value="0.17">0,17</option><option value="0.18">0,18</option><option value="0.19">0,19</option><option value="0.20">0,20</option><option value="0.21">0,21</option><option value="0.22">0,22</option><option value="0.23">0,23</option><option value="0.24">0,24</option><option value="0.25">0,25</option><option value="0.26">0,26</option><option value="0.27">0,27</option><option value="0.28">0,28</option><option value="0.29">0,29</option><option value="0.30">0,30</option><option value="0.31">0,31</option><option value="0.32">0,32</option><option value="0.33">0,33</option><option value="0.34">0,34</option><option value="0.35">0,35</option><option value="0.36">0,36</option><option value="0.37">0,37</option><option value="0.38">0,38</option><option value="0.39">0,39</option><option value="0.40">0,40</option><option value="0.41">0,41</option><option value="0.42">0,42</option><option value="0.43">0,43</option><option value="0.44">0,44</option><option value="0.45">0,45</option><option value="0.46">0,46</option><option value="0.47">0,47</option><option value="0.48">0,48</option><option value="0.49">0,49</option><option value="0.50">0,50</option></select></div>
+<div class="kf"><label for="k-hours">Длительность, ч</label><select id="k-hours"><option value="2">2</option><option value="4">4</option><option selected="" value="6">6</option><option value="8">8</option><option value="12">12</option><option value="24">24</option></select></div>
 </div>
-<p class="hint">Сверьте концентрацию с маркировкой препарата. Растворитель — NaCl 0,9%.</p><aside id="k-guide" hidden></aside><label class="kcheck"><input type="checkbox" id="k-maintenance">Показания к поддерживающему введению подтверждены</label><div id="k-planning"><div class="kf"><label for="k-method">Способ расчёта</label><select id="k-method"><option value="rate">Подбор разведения</option><option value="ratio">Подбор скорости</option><option value="time">На заданное время</option></select></div>
-<div class="kg"><div class="kf"><label for="k-target">Доза, ммоль/кг/ч</label><select id="k-target"><option value="" selected>Выберите</option><option value="0.01">0,01</option><option value="0.02">0,02</option><option value="0.03">0,03</option><option value="0.04">0,04</option><option value="0.05">0,05</option><option value="0.06">0,06</option><option value="0.07">0,07</option><option value="0.08">0,08</option><option value="0.09">0,09</option><option value="0.10">0,10</option><option value="0.11">0,11</option><option value="0.12">0,12</option><option value="0.13">0,13</option><option value="0.14">0,14</option><option value="0.15">0,15</option><option value="0.16">0,16</option><option value="0.17">0,17</option><option value="0.18">0,18</option><option value="0.19">0,19</option><option value="0.20">0,20</option><option value="0.21">0,21</option><option value="0.22">0,22</option><option value="0.23">0,23</option><option value="0.24">0,24</option><option value="0.25">0,25</option><option value="0.26">0,26</option><option value="0.27">0,27</option><option value="0.28">0,28</option><option value="0.29">0,29</option><option value="0.30">0,30</option><option value="0.31">0,31</option><option value="0.32">0,32</option><option value="0.33">0,33</option><option value="0.34">0,34</option><option value="0.35">0,35</option><option value="0.36">0,36</option><option value="0.37">0,37</option><option value="0.38">0,38</option><option value="0.39">0,39</option><option value="0.40">0,40</option><option value="0.41">0,41</option><option value="0.42">0,42</option><option value="0.43">0,43</option><option value="0.44">0,44</option><option value="0.45">0,45</option><option value="0.46">0,46</option><option value="0.47">0,47</option><option value="0.48">0,48</option><option value="0.49">0,49</option><option value="0.50">0,50</option></select></div>
-<div class="kf"><label for="k-volume">Объём шприца / смеси, мл</label><select id="k-volume"><option value="10">10</option><option value="20" selected>20</option><option value="30">30</option><option value="50">50</option><option value="100">100</option><option value="250">250</option><option value="500">500</option></select></div>
-<div class="kf"><label for="k-ratio">KCl : NaCl</label><select id="k-ratio"><option value="1">1:1</option><option value="4">1:4</option><option value="9">1:9</option><option value="manual">Вручную</option><option value="auto">Автоподбор</option></select></div>
-<div class="kf"><label for="k-manualRatio">Частей NaCl на 1 часть KCl</label><input type="text" inputmode="decimal" id="k-manualRatio" value="" placeholder=""></div>
-<div class="kf"><label for="k-step">Шаг инфузомата, мл/ч</label><select id="k-step"><option value="0.01">0.01</option><option value="0.1">0.1</option><option value="1">1</option></select></div>
-<div class="kf"><label for="k-hours">Длительность, ч</label><select id="k-hours"><option value="2">2</option><option value="4">4</option><option value="6">6</option><option value="8">8</option><option value="12">12</option><option value="24">24</option></select></div>
-</div>
-</div><p class="hint" id="k-ratio-note">Разведение 1:4 — одна часть KCl и четыре части NaCl. При фиксированном разведении скорость округляется вниз до шага инфузомата.</p><div id="k-reviewing" hidden><div class="kg"><div class="kf"><label for="k-vk">Объём KCl, мл</label><input type="text" inputmode="decimal" id="k-vk" value="" placeholder=""></div>
-<div class="kf"><label for="k-vn">Объём NaCl, мл</label><input type="text" inputmode="decimal" id="k-vn" value="" placeholder=""></div>
-<div class="kf"><label for="k-planned">Плановое время, ч</label><input type="text" inputmode="decimal" id="k-planned" value="" placeholder="Необязательно"></div>
-</div>
-</div><div class="kg"><div class="kf"><label for="k-q">Скорость, мл/ч</label><select id="k-q"></select></div>
-<div class="kf"><label for="k-manualQ">Скорость вручную, мл/ч</label><input type="text" inputmode="decimal" id="k-manualQ" value="" placeholder=""></div>
-<div class="kf"><label for="k-limit">Лимит ЦВК, ммоль/л</label><input type="text" inputmode="decimal" id="k-limit" value="" placeholder=""></div>
-<div class="kf"><label for="k-osm-limit">Лимит ЦВК, мОсм/л</label><input type="text" inputmode="decimal" id="k-osm-limit" placeholder="По протоколу"></div>
-</div>
-<details><summary>Расширенные клинические параметры</summary><div class="reference"><div class="kg"><div class="kf"><label for="k-low">Референс от, ммоль/л</label><input type="text" inputmode="decimal" id="k-low" value="" placeholder="Из бланка"></div>
-<div class="kf"><label for="k-upper">Референс до, ммоль/л</label><input type="text" inputmode="decimal" id="k-upper" value="" placeholder="Из бланка"></div>
-<div class="kf"><label for="k-extra">Другие источники K, ммоль/ч</label><input type="text" inputmode="decimal" id="k-extra" value="0" placeholder=""></div>
-<div class="kf"><label for="k-parallel">Параллельные инфузии, мл/ч</label><input type="text" inputmode="decimal" id="k-parallel" value="0" placeholder=""></div>
-<div class="kf"><label for="k-maxFlow">Суммарный лимит, мл/ч</label><input type="text" inputmode="decimal" id="k-maxFlow" value="" placeholder="Не задан"></div>
-<div class="kf"><label for="k-repeat">Контроль калия через, ч</label><input type="text" inputmode="decimal" id="k-repeat" value="" placeholder="Не задан"></div>
-<div class="kf"><label for="k-stock-osm">KCl по маркировке, мОсм/л</label><input type="text" inputmode="decimal" id="k-stock-osm" placeholder="Расчёт по формуле"></div>
-<div class="kf"><label for="k-saline-osm">NaCl по маркировке, мОсм/л</label><input type="text" inputmode="decimal" id="k-saline-osm" placeholder="308"></div>
+<label class="kcheck"><input id="k-maintenance" type="checkbox"/>Показания к поддерживающему введению подтверждены</label>
+<p class="hint" id="k-guide" hidden></p>
+<div class="result" id="k-demand"><div class="result-top">ПОТРЕБНОСТЬ В KCl</div>
+<div class="volume-row"><span id="k-period">За выбранный период</span><strong id="k-needed">—</strong></div><small id="k-amount"></small></div>
+<h2>Разведение KCl : NaCl</h2><div id="k-ratios" class="mode" role="group" aria-label="Разведение KCl к NaCl"><button type="button" data-ratio="1" aria-pressed="true">1:1</button><button type="button" data-ratio="2" aria-pressed="false">1:2</button><button type="button" data-ratio="3" aria-pressed="false">1:3</button><button type="button" data-ratio="4" aria-pressed="false">1:4</button></div>
+<div class="result"><div class="result-top">ПРИГОТОВЛЕНИЕ СМЕСИ</div><div id="k-result"></div></div>
+<div id="k-messages" aria-live="polite"></div>
+<button class="copy" disabled="" id="k-copy">Скопировать расчёт</button><p id="k-feedback" role="status"></p>
+<details><summary>Расширенные клинические параметры</summary><div class="reference"><div class="kg"><div class="kf"><label for="k-limit">Лимит ЦВК, ммоль/л</label><input id="k-limit" inputmode="decimal" placeholder="" type="text" value=""/></div><div class="kf"><label for="k-osm-limit">Лимит ЦВК, мОсм/л</label><input id="k-osm-limit" inputmode="decimal" placeholder="По протоколу" type="text"/></div><div class="kf"><label for="k-low">Референс от, ммоль/л</label><input id="k-low" inputmode="decimal" placeholder="Из бланка" type="text" value=""/></div>
+<div class="kf"><label for="k-upper">Референс до, ммоль/л</label><input id="k-upper" inputmode="decimal" placeholder="Из бланка" type="text" value=""/></div>
+<div class="kf"><label for="k-extra">Другие источники K, ммоль/ч</label><input id="k-extra" inputmode="decimal" placeholder="" type="text" value="0"/></div>
+<div class="kf"><label for="k-parallel">Параллельные инфузии, мл/ч</label><input id="k-parallel" inputmode="decimal" placeholder="" type="text" value="0"/></div>
+<div class="kf"><label for="k-maxFlow">Суммарный лимит, мл/ч</label><input id="k-maxFlow" inputmode="decimal" placeholder="Не задан" type="text" value=""/></div>
+<div class="kf"><label for="k-repeat">Контроль калия через, ч</label><input id="k-repeat" inputmode="decimal" placeholder="Не задан" type="text" value=""/></div>
+<div class="kf"><label for="k-stock-osm">KCl по маркировке, мОсм/л</label><input id="k-stock-osm" inputmode="decimal" placeholder="Расчёт по формуле" type="text"/></div>
+<div class="kf"><label for="k-saline-osm">NaCl по маркировке, мОсм/л</label><input id="k-saline-osm" inputmode="decimal" placeholder="308" type="text"/></div>
 </div>
 <div class="kf"><label for="k-renal">Диурез и функция почек</label><select id="k-renal"><option value="Не оценены">Не оценены</option><option value="Оценены, диурез сохранён">Оценены, диурез сохранён</option><option value="Олигурия">Олигурия</option><option value="Анурия">Анурия</option></select></div>
-</div></details><div id="k-result" class="result"></div><div id="k-messages" aria-live="polite"></div><div id="k-confirm"><details><summary>Подтверждения врача</summary><div class="reference"><label class="kcheck"><input type="checkbox" id="k-ok0">Выбранная доза и отклонения от ориентира протокола подтверждены</label><label class="kcheck"><input type="checkbox" id="k-ok1">Диурез и функция почек оценены</label><label class="kcheck"><input type="checkbox" id="k-ok2">Другие источники калия учтены</label><label class="kcheck"><input type="checkbox" id="k-ok3">Жидкостная нагрузка оценена</label><label class="kcheck"><input type="checkbox" id="k-ok4">Концентрация соответствует доступу и протоколу клиники</label><label class="kcheck"><input type="checkbox" id="k-ok5">Предусмотрен повторный контроль электролитов</label></div></details></div><button id="k-copy" class="copy" disabled>Скопировать расчёт</button><button id="k-report" class="copy">Скопировать отчёт проверки</button><p id="k-feedback" role="status"></p><p class="kwarn">KCl запрещено вводить болюсно. Не промывайте болюсно линию с калием. Используйте инфузомат. Тщательно перемешивайте смесь. При интенсивной коррекции контролируйте состояние пациента и ЭКГ. При резистентной гипокалиемии оцените магний. Повторите анализ электролитов независимо от рассчитанной длительности.</p><details><summary>Рекомендации и референсы</summary><div class="reference"><p>По справочнику Merck калий сыворотки у собак 3,9–5,1, у кошек 3,7–6,1 ммоль/л. Введите границы из бланка лаборатории. Потери через ЖКТ и почки, а также дефицит магния могут препятствовать коррекции.</p><table id="k-icu-table"></table>
+</div></details>
+<details><summary>Рекомендации и референсы</summary><div class="reference"><p class="kwarn">KCl запрещено вводить болюсно. Не промывайте болюсно линию с калием. Используйте инфузомат. Тщательно перемешивайте смесь. При интенсивной коррекции контролируйте состояние пациента и ЭКГ. При резистентной гипокалиемии оцените магний. Повторите анализ электролитов независимо от рассчитанной длительности.</p><p>По справочнику Merck калий сыворотки у собак 3,9–5,1, у кошек 3,7–6,1 ммоль/л. Введите границы из бланка лаборатории. Потери через ЖКТ и почки, а также дефицит магния могут препятствовать коррекции.</p><table id="k-icu-table"></table>
 <p>Локальная таблица отделения «Стартовая скорость инфузии 4% KCl», составитель Павлюченко А. Ю. В таблице приведены ссылки на DiBartola (2006) и Silverstein (2015). Соответствие шкалы оригинальным изданиям пока не подтверждено.</p>
-<table id="k-table"></table><p id="k-stocks"></p><p>1 ммоль K⁺ = 1 мЭкв. Расчётный набор KCl округляется до 0,01 мл для каждого шприца. Проверьте, что этот объём можно отмерить используемым шприцем. Для ПВК принят консервативный программный лимит 60 ммоль/л по материалам WSAVA. Для ПВК принят также консервативный лимит 600 мОсм/л. Для ЦВК врач задаёт оба предела по протоколу клиники. Расчётная осмолярность в мОсм/л зависит от состава и может отличаться от измеренной осмоляльности в мОсм/кг. В расширенных параметрах можно указать осмолярность конкретного препарата из документации производителя в мОсм/л.</p>
-<p><a target="_blank" rel="noopener" href="https://doi.org/10.3389/fvets.2021.639848">Frontiers · состав инфузионных растворов</a> · <a target="_blank" rel="noopener" href="https://www.dvm360.com/view/practical-matters-intravenous-solutions-should-i-worry-about-osmolarity">Silverstein · осмолярность и венозный доступ</a></p><p> Учитывайте все внутривенные источники калия. При K выше 3,5 поддерживающее введение требует показаний.</p><p><a target="_blank" rel="noopener" href="https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/section-5-fluid-therapy-in-ill-patients/">AAHA 2024 · раздел 5, таблица 11</a></p><p><a target="_blank" rel="noopener" href="https://todaysveterinarypractice.com/internal-medicine/evaluation-and-management-of-the-hypokalemic-patient/">Evaluation and Management of the Hypokalemic Patient</a></p><p><a target="_blank" rel="noopener" href="https://www.vin.com/apputil/project/defaultadv1.aspx?authorid=&catid=&id=8506449&meta=&pid=20539">WSAVA · Life-Threatening Hyper- and Hypokalemia</a></p><p><a target="_blank" rel="noopener" href="https://www.merckvetmanual.com/reference-values-and-conversion-tables/reference-guides/serum-biochemical-analysis-reference-ranges">Merck · референсные интервалы</a></p><p><a target="_blank" rel="noopener" href="https://www.merckvetmanual.com/multimedia/table/guideline-for-potassium-supplementation-in-dogs-and-cats">Merck Veterinary Manual · Potassium supplementation</a></p></div></details><details><summary>Как получен расчёт</summary><div class="reference"><div id="k-work"></div></div></details></section>
+<table id="k-table"></table><p id="k-stocks"></p><p>1 ммоль K⁺ = 1 мЭкв. Сверьте концентрацию KCl с маркировкой препарата. Объёмы обоих компонентов округляются до 0,01 мл после расчёта потребности. Скорость округляется до 0,01 мл/ч. Фактические показатели рассчитаны по этим объёмам и скорости. Проверьте, что этот объём можно отмерить используемым шприцем. Для ПВК принят консервативный программный лимит 60 ммоль/л по материалам WSAVA. Для ПВК принят также консервативный лимит 600 мОсм/л. Для ЦВК врач задаёт оба предела по протоколу клиники. Расчётная осмолярность в мОсм/л зависит от состава и может отличаться от измеренной осмоляльности в мОсм/кг. В расширенных параметрах можно указать осмолярность конкретного препарата из документации производителя в мОсм/л.</p>
+<p><a href="https://doi.org/10.3389/fvets.2021.639848" rel="noopener" target="_blank">Frontiers · состав инфузионных растворов</a> · <a href="https://www.dvm360.com/view/practical-matters-intravenous-solutions-should-i-worry-about-osmolarity" rel="noopener" target="_blank">Silverstein · осмолярность и венозный доступ</a></p><p> Учитывайте все внутривенные источники калия. При K выше 3,5 поддерживающее введение требует показаний.</p><p><a href="https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/section-5-fluid-therapy-in-ill-patients/" rel="noopener" target="_blank">AAHA 2024 · раздел 5, таблица 11</a></p><p><a href="https://todaysveterinarypractice.com/internal-medicine/evaluation-and-management-of-the-hypokalemic-patient/" rel="noopener" target="_blank">Evaluation and Management of the Hypokalemic Patient</a></p><p><a href="https://www.vin.com/apputil/project/defaultadv1.aspx?authorid=&amp;catid=&amp;id=8506449&amp;meta=&amp;pid=20539" rel="noopener" target="_blank">WSAVA · Life-Threatening Hyper- and Hypokalemia</a></p><p><a href="https://www.merckvetmanual.com/reference-values-and-conversion-tables/reference-guides/serum-biochemical-analysis-reference-ranges" rel="noopener" target="_blank">Merck · референсные интервалы</a></p><p><a href="https://www.merckvetmanual.com/multimedia/table/guideline-for-potassium-supplementation-in-dogs-and-cats" rel="noopener" target="_blank">Merck Veterinary Manual · Potassium supplementation</a></p></div></details>
+<details><summary>Как получен расчёт</summary><div class="reference"><div id="k-work"></div></div></details>
+</section>
 <section id="panel-pep" class="panel newpanel blue"><h2>ПЭП · смешанное питание</h2><div class="grid"><div class="weight-row"><label for="pep-kind">Вид животного</label><select id="pep-kind"><option value="cat">Кошка</option><option value="dog">Собака</option></select></div><div class="weight-row"><label for="pep-weight">Масса, кг</label><input type="text" inputmode="decimal" value="4" id="pep-weight"></div></div><div class="weight-row"><label for="pep-goal">Энергетическая цель, % RER</label><select id="pep-goal"><option value="20">20%</option><option value="25">25%</option><option value="30">30%</option><option value="50">50%</option><option value="75">75%</option><option value="80">80%</option><option value="90">90%</option><option value="100" selected>100%</option></select></div><div class="weight-row"><label for="pep-mode">Режим питания</label><select id="pep-mode"><option value="100">Полное ПЭП</option><option value="50" selected>Смешанное: ПЭП + ЭП</option></select></div><div id="pep-ratio-wrap" class="weight-row pep-ratio-box"><div class="pep-ratio-heading"><label for="pep-ratio">Доля ПЭП</label><strong id="pep-ratio-value">50%</strong></div><input type="range" id="pep-ratio" min="0" max="100" step="5" value="50" aria-label="Доля ПЭП, процентов"><div class="pep-ratio-bar"><span id="pep-ratio-fill"></span><span class="pep-ratio-remain"></span></div><div class="pep-ratio-labels"><span id="pep-ratio-pn">ПЭП 50%</span><span id="pep-ratio-en">ЭП 50%</span></div></div><div id="pep-food-fields"><div class="weight-row"><label for="pep-food">Влажный корм Farmina Vet Life</label><select id="pep-food"></select></div><div class="weight-row"><label for="pep-interval">Интервал ЭП</label><select id="pep-interval"><option value="2">Каждые 2 ч</option><option value="4">Каждые 4 ч</option><option value="6">Каждые 6 ч</option><option value="8" selected>Каждые 8 ч</option><option value="12">Каждые 12 ч</option></select></div></div><div class="grid"><div class="weight-row"><label for="pep-aa">Аминовен</label><select id="pep-aa"><option value="5">Аминовен 5%</option><option value="10" selected>Аминовен 10%</option><option value="15">Аминовен 15%</option></select></div><div class="weight-row"><div class="field-label-with-help"><label for="pep-aa-dose">Доза АА, г/кг/сут</label></div><input type="text" inputmode="decimal" value="" placeholder="Введите назначение" id="pep-aa-dose"></div></div><div class="help-link-row help-aa"><button class="field-help-link" id="aa-help-toggle" type="button" aria-label="Рекомендации по дозировке аминокислот" aria-expanded="false" aria-controls="aa-help"><span class="book">📖</span><span class="txt">Рекомендации</span><span class="chev">⌄</span></button></div><div id="aa-help" class="aa-help" hidden><h3>Аминокислоты · ПЭП</h3><div class="aa-baselines"><div><b>Собаки</b><div class="aa-dose-big">2,5–3 г/кг/сут</div></div><div><b>Кошки</b><div class="aa-dose-big">≈ 4 г/кг/сут</div></div></div><p><b>Истощение, голодание:</b> не увеличивать дозу только из-за худобы. При риске рефидинга у кошек — до 20% RER в первые сутки. Контроль фосфора, калия, магния.</p><p><b>Сепсис, SIRS, травмы, ожоги:</b> рассмотреть повышение при выраженном катаболизме.</p><p><b>Энтеропатия или нефропатия с потерей белка, раны:</b> рассмотреть повышение с учётом потерь.</p><p><b>ОПП:</b> не снижать автоматически. При диализе учитывать потери аминокислот. Контроль мочевины и диуреза.</p><p><b>ХБП:</b> при стабильном состоянии рассмотреть снижение; при катаболизме — избегать дефицита. Контроль мочевины, фосфора, мышечной массы.</p><p><b>После операции:</b> без осложнений — базовая доза; при инфекции и потерях — рассмотреть повышение.</p><p class="aa-sources">Источники: <a href="https://pubmed.ncbi.nlm.nih.gov/11400850/" target="_blank" rel="noopener">Mauldin</a> · <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11107985/" target="_blank" rel="noopener">Питание кошек, 2022</a> · <a href="https://doi.org/10.1016/j.tvjl.2024.106068" target="_blank" rel="noopener">ОПП, 2024</a>.</p></div><div class="grid"><div class="weight-row"><label for="pep-dex">Раствор глюкозы</label><select id="pep-dex"><option value="5">5%</option><option value="10">10%</option><option value="20">20%</option><option value="40" selected>40%</option></select></div><div class="weight-row"><label for="pep-lipid">Липидная эмульсия</label><select id="pep-lipid"><option value="smof20">СМОФлипид 20%</option><option value="lipo20">Липофундин MCT/LCT 20%</option><option value="lipo10">Липофундин MCT/LCT 10%</option></select></div></div><div class="grid"><div class="weight-row"><div class="field-label-with-help"><label for="pep-fat">Липиды, % небелковых ккал</label></div><select id="pep-fat"><option value="0" >0%</option><option value="10" >10%</option><option value="20" >20%</option><option value="30" >30%</option><option value="40" >40%</option><option value="50" selected>50%</option><option value="60" >60%</option><option value="70" >70%</option><option value="80" >80%</option><option value="90" >90%</option><option value="100" >100%</option></select></div><div class="weight-row"><label for="pep-hours">Время инфузии, ч</label><select id="pep-hours"><option value="12">12</option><option value="24" selected>24</option></select></div></div><div class="help-link-row help-fat"><button class="field-help-link" id="fat-help-toggle" type="button" aria-label="Рекомендации по доле липидов" aria-expanded="false" aria-controls="fat-help"><span class="book">📖</span><span class="txt">Рекомендации</span><span class="chev">⌄</span></button></div><div id="fat-help" class="aa-help" hidden><h3>Липиды · ПЭП</h3><div class="aa-baselines"><div><b>Собаки</b><div class="fat-dose-big">50%</div><small>Глюкоза 50%</small></div><div><b>Кошки</b><div class="fat-dose-big">60–70%</div><small>Глюкоза 30–40%</small></div></div><p class="aa-tip"><b>Гипергликемия:</b> рассмотреть ↑ липидов, ↓ глюкозы, если ТГ нормальные.</p><p><b>Гипертриглицеридемия:</b> ↓ липиды; при выраженной — пересмотреть введение.</p><p><b>Сепсис, SIRS:</b> без автоматического повышения. Контроль ТГ и глюкозы.</p><p><b>Истощение, голодание:</b> постепенно повышать общую калорийность; долю липидов не увеличивать автоматически.</p><p><b>Панкреатит:</b> оценивать ТГ и переносимость; фиксированной доли нет.</p><p><b>Болезни печени:</b> оценивать ТГ и глюкозу; индивидуальная коррекция.</p><p class="aa-tip"><b>Контроль:</b> ТГ, глюкоза, липиды (г/кг/сут), скорость введения. Процент не заменяет проверку липидной нагрузки.</p><p class="aa-sources">Источники: <a href="https://www.cliniciansbrief.com/article/parenteral-nutrition" target="_blank" rel="noopener">Clinician’s Brief</a> · <a href="https://www.vin.com/apputil/content/defaultadv1.aspx?id=5709780&pId=11372" target="_blank" rel="noopener">WSAVA Congress</a> · <a href="https://onlinelibrary.wiley.com/doi/10.1002/9781119375241.ch21" target="_blank" rel="noopener">Applied Veterinary Clinical Nutrition</a>.</p></div><div class="result"><div class="result-top">ПРЕДВАРИТЕЛЬНЫЙ МАТЕМАТИЧЕСКИЙ РАСЧЁТ</div><div id="pep-out"></div></div><details><summary>Математика и источники</summary><div class="reference" id="pep-details"></div></details></section></main><script>// Рабочие настройки пользователя, не клинические рекомендации.
 const range = (start, end, step) => Array.from({ length: Math.round((end-start)/step)+1 }, (_,i) => Number((start+i*step).toFixed(2)));
 const rates = [0.5,...range(1,20,1),...range(25,50,5),...range(60,300,10)]; // Скорости инфузии, мл/ч.
@@ -399,232 +397,203 @@ const Potassium = (() => {
     return [bands[k <= 3.5 ? 3 : 4]];
   }
   const stock = percent => percent * 10 / 74.55;
-  const minimumRate = (mass,dose,limit) => mass*dose*1000/limit;
-  const fixedRate = (mass,dose,ratio,c) => mass*dose*(1+ratio)/c;
-  const draw = n => Math.round(n*100)/100;
-  const stockOsmolarity = c => c * 1000 * 2;
-  function mixture(vk,vn,q,m,c,media={}) {
-    const stockOsm = media.stockOsm ?? stockOsmolarity(c);
-    const salineOsm = media.salineOsm ?? 308;
-    const osmolarity = (stockOsm*vk + salineOsm*vn)/(vk+vn);
-    const v = vk+vn, amount = vk*c, hourly = amount*q/v;
-    const r = {vk,vn,v,q,amount,hourly,osmolarity,concentration:amount*1000/v,dose:hourly/m,time:v/q,fluid:q/m};
-    if (vk<=0 || vn<0 || m<=0 || q<=0 || Object.values(r).some(n=>!Number.isFinite(n)) || amount<=0 || hourly<=0)
-      throw Error('Смесь невозможно приготовить. Проверьте объёмы KCl и NaCl, массу и скорость.');
+  const hundredths = value => Math.round(value*100)/100;
+  function requirement(m,dose,hours,percent) {
+    const c=stock(percent);
+    const amount=m*dose*hours;
+    const volume=amount/c;
+    if (![m,dose,hours,c,amount,volume].every(x=>Number.isFinite(x) && x>0))
+      throw Error('Проверьте массу, дозировку, концентрацию и время.');
+    return {amount,volume,c};
+  }
+  function prepare(need,p) {
+    if (![1,2,3,4].includes(p.ratio)) throw Error('Выберите разведение.');
+    const vk=hundredths(need.volume);
+    const vn=hundredths(need.volume*p.ratio);
+    const v=hundredths(vk+vn);
+    const amount=vk*need.c;
+    const idealRate=need.volume*(1+p.ratio)/p.hours;
+    let q=hundredths(idealRate);
+    // Only correct an overshoot introduced by rounding an otherwise feasible plan.
+    // A genuinely incompatible dose or fluid limit remains visible in the audit.
+    const potassiumBudget=.5*p.m-p.extra;
+    const fluidBudget=p.maxFlow-p.parallel;
+    if (p.m*p.target<=potassiumBudget && amount*q/v>potassiumBudget)
+      q=Math.floor(potassiumBudget*v/amount*100)/100;
+    if (idealRate<=fluidBudget && q>fluidBudget) q=Math.floor(fluidBudget*100)/100;
+    if (vk<=0 || vn<=0 || q<=0)
+      throw Error('При точности 0,01 мл и 0,01 мл/ч приготовить или ввести эту смесь невозможно.');
+    const stockOsm=p.stockOsm??need.c*2000;
+    const salineOsm=p.salineOsm??308;
+    const hourly=amount*q/v;
+    const r={vk,vn,v,q,idealRate,amount,hourly,dose:hourly/p.m,time:v/q,fluid:q/p.m,
+      concentration:amount*1000/v,osmolarity:(stockOsm*vk+salineOsm*vn)/v};
+    if (!Object.values(r).every(Number.isFinite)) throw Error('Расчёт выходит за числовой диапазон.');
     return r;
   }
-  function prepare(v,fraction,q,m,c,media) {
-    const vk = draw(v*fraction);
-    if (vk>=v) throw Error('Недостаточно объёма для разведения KCl.');
-    return mixture(vk,v-vk,q,m,c,media);
-  }
   function audit(r,p) {
-    const errors=[], warnings=[], total=(r.hourly+p.extra)/p.m, flow=r.q+p.parallel;
+    const total=(r.hourly+p.extra)/p.m;
+    const flow=r.q+p.parallel;
+    const errors=[], warnings=[], exceeded=new Set();
+    function limit(key,value,max,description,units) {
+      if (max===null) errors.push('Задайте лимит '+description+' для ЦВК.');
+      else if (value>max) {
+        exceeded.add(key);
+        errors.push('Превышен лимит '+description+' ('+fmt(max,6)+' '+units+').');
+      }
+    }
+    limit('dose',total,.5,'суммарной дозы','ммоль/кг/ч');
+    limit('concentration',r.concentration,p.limit,'концентрации','ммоль/л');
+    limit('osmolarity',r.osmolarity,p.osmLimit,'осмолярности','мОсм/л');
+    limit('flow',flow,p.maxFlow,'жидкости','мл/ч');
+    if (p.target+p.extra/p.m>.5 && !exceeded.has('dose')) {
+      exceeded.add('dose');
+      errors.push('Целевая суммарная доза превышает 0,50 ммоль/кг/ч.');
+    }
+    if (total===.5) warnings.push('Достигнута предельная суммарная доза.');
+    if (p.k>p.upper) errors.push('Калий крови выше лабораторного референса.');
+    if (p.k>3.5 && (!p.maintenance || !Number.isFinite(p.upper)))
+      errors.push('Для поддерживающего введения нужны показания и верхний референс.');
+    if (p.renal==='Олигурия' || p.renal==='Анурия') errors.push(p.renal+' — требуется индивидуальная оценка.');
     const bands=guideline(p.k,p.protocol);
-    if (!Number.isFinite(total) || !Number.isFinite(flow)) errors.push('Превышен числовой диапазон расчёта.');
-    if (r.vn===0) errors.push('Концентрат KCl не разведён.');
-    if (total > .5+1e-12) errors.push('Суммарная дозировка превышает 0,50 ммоль/кг/ч.');
-    else if (Math.abs(total-.5)<1e-12) warnings.push('Достигнута предельная стандартная скорость.');
-    if (p.protocol==='icu') {
-      const target=bands[0][1];
-      const deviation=(label,value)=>{
-        const delta=value-target;
-        if (Math.abs(delta)>1e-12) warnings.push(label+' отличается от стартовой дозы ОРИТ на '+(delta>0?'+':'−')+fmt(Math.abs(delta),6)+' ммоль/кг/ч (ориентир '+fmt(target)+' ммоль/кг/ч).');
-      };
-      deviation('Доза текущей инфузии',r.dose);
-      if(p.extra>0) deviation('Суммарная доза',total);
-    } else if (bands.length===2) warnings.push('Промежуточный результат анализа. Оцените оба соседних диапазона AAHA.');
-    else if (total>bands[0][2]+1e-12) warnings.push('Суммарная дозировка выше диапазона AAHA.');
-    else if (total<bands[0][1]-1e-12) warnings.push('Суммарная дозировка ниже диапазона AAHA.');
-    if (p.protocol==='aaha' && p.extra>0 && bands.length===1) {
-      if (r.dose>bands[0][2]+1e-12) warnings.push('Доза текущей инфузии выше диапазона AAHA.');
-      if (r.dose<bands[0][1]-1e-12) warnings.push('Доза текущей инфузии ниже диапазона AAHA.');
+    if (bands.length===2) warnings.push('Значение между интервалами AAHA. Дозу выбирает врач.');
+    else {
+      const [,lo,hi]=bands[0];
+      const outside=value=>value<lo || value>hi;
+      // Ignore only arithmetic rounding invisible at the displayed dose precision.
+      const displayed=value=>Number(value.toFixed(3));
+      if (outside(p.target) || outside(displayed(r.dose)))
+        warnings.push('Доза инфузии вне ориентира выбранного протокола.');
+      if (p.extra>0 && (outside(p.target+p.extra/p.m) || outside(displayed(total))))
+        warnings.push('Суммарная доза вне ориентира выбранного протокола.');
     }
-    if (!p.limit) errors.push('Для ЦВК задайте предел концентрации по протоколу клиники.');
-    else if (r.concentration>p.limit+1e-10) errors.push('Концентрация '+fmt(r.concentration,3)+' при лимите '+fmt(p.limit)+' ммоль/л. Превышение в '+fmt(r.concentration/p.limit,3)+' раза.');
-    if (!p.osmLimit) errors.push('Для ЦВК задайте предел осмолярности по протоколу клиники.');
-    else if (r.osmolarity>p.osmLimit) errors.push('Расчётная осмолярность '+fmt(r.osmolarity,2)+' мОсм/л превышает лимит '+fmt(p.osmLimit)+' мОсм/л.');
-    if (flow>p.maxFlow+1e-10) errors.push('Превышен суммарный лимит жидкости.');
-    if (p.k>p.upper) errors.push('Калий крови выше верхнего лабораторного референса.');
-    if (p.k>3.5 && !p.maintenance) errors.push('Требуется подтверждение показаний к поддерживающему введению.');
-    return {errors,warnings,total,flow};
-  }
-  const impossible='При заданных ограничениях невозможно подобрать инфузию. Необходимо пересмотреть дозировку, допустимый объём жидкости или венозный доступ';
-  function plan(p) {
-    const c=stock(p.percent), hour=p.m*p.target;
-    let q=p.q, fraction, theory=null;
-    if (p.method==='ratio' && p.ratio==='auto') {
-      if (!p.limit) throw Error('Для автоматического подбора укажите лимит концентрации ЦВК.');
-      if (!p.osmLimit) throw Error('Для автоматического подбора укажите лимит осмолярности ЦВК.');
-      const min=minimumRate(p.m,p.target,p.limit);
-      q=p.rates.find(rate=>{
-        if (rate<min || rate+p.parallel>p.maxFlow) return false;
-        try {
-          const r=prepare(p.volume,hour/(c*rate),rate,p.m,c,p);
-          return r.osmolarity<=p.osmLimit && r.concentration<=p.limit && (r.hourly+p.extra)/p.m<=.5;
-        } catch {return false;}
-      });
-      if (!q) throw Error(impossible+' (Qmin '+fmt(min)+' мл/ч).');
-    } else if (p.method==='ratio') {
-      theory=fixedRate(p.m,p.target,p.ratio,c);
-      q=Math.floor(theory/p.step+1e-12)*p.step;
-      if (!(q>0)) throw Error('Расчётная скорость меньше шага инфузомата.');
-      fraction=1/(1+p.ratio);
-    }
-    fraction ??=hour/(c*q);
-    const volume=p.method==='time'?q*p.hours:p.volume;
-    const full=Math.floor(volume/p.volume), tail=volume-full*p.volume;
-    if (!Number.isSafeInteger(full)) throw Error('Проверьте количество шприцев.');
-    const parts=[];
-    if(full) parts.push({count:full,r:prepare(p.volume,fraction,q,p.m,c,p)});
-    if(tail>1e-10) parts.push({count:1,r:prepare(tail,fraction,q,p.m,c,p)});
-    const vk=parts.reduce((sum,s)=>sum+s.count*s.r.vk,0);
-    return {r:mixture(vk,volume-vk,q,p.m,c,p),parts,theory};
+    return {total,flow,errors,warnings,exceeded};
   }
   function fmt(n,digits=2){return n.toLocaleString('ru-RU',{maximumFractionDigits:digits});}
-  return {bands,icuBands,stockOsmolarity,number,guideline,stock,minimumRate,fixedRate,prepare,mixture,audit,plan,fmt};
+  return {bands,icuBands,number,guideline,stock,requirement,prepare,audit,fmt};
 })();
 </script>
 <script>
 (() => {
   const K=Potassium, f=K.fmt, el=id=>document.getElementById('k-'+id);
   const val=id=>el(id).value;
-  const n=(id,zero=false)=>K.number(val(id),el(id).labels[0].textContent,zero);
-  const optional=id=>val(id).trim()===''?null:n(id);
-  const show=(id,on)=>el(id).parentElement.hidden=!on;
-  const checks=Array.from({length:6},(_,i)=>el('ok'+i));
-  const unit=' ммоль/кг/ч';
-  const d=n=>n.toLocaleString('ru-RU',{minimumFractionDigits:3,maximumFractionDigits:5});
+  const number=(id,allowZero=false)=>K.number(val(id),el(id).labels[0].textContent,allowZero);
+  const optional=id=>val(id).trim()===''?null:number(id);
+  const doseUnit=' ммоль/кг/ч';
   const doseLabel=n=>n.toFixed(2).replace('.',',');
   const bandText=b=>b[1]===b[2]?doseLabel(b[1]):doseLabel(b[1])+'–'+doseLabel(b[2]);
   const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
-  const pumpRates=rates.filter(q=>q>=1);
-  options(el('q'),[...pumpRates.map(value=>({value,label:f(value)})),{value:'manual',label:'Вручную'}],12);
   const table=(name,bands)=>'<tr><th>K крови, ммоль/л</th><th>'+name+', ммоль/кг/ч</th></tr>'+bands.map(b=>'<tr><td>'+esc(b[0])+'</td><td>'+bandText(b)+'</td></tr>').join('');
   el('icu-table').innerHTML=table('ОРИТ',K.icuBands);
   el('table').innerHTML=table('AAHA',K.bands);
   el('stocks').textContent=[4,7.5,10].map(p=>'KCl '+f(p)+'% — '+f(K.stock(p),5)+' ммоль/мл').join(' · ');
-  let review=false,report='',order='',protocol='icu';
-  function scale(label,value,max,bands) {
-    const pos=x=>Math.min(100,x/max*100);
-    return '<small>'+label+' · 0–'+f(max)+' · факт '+f(value,5)+(value>max?' ↑ выше шкалы':'')+'</small><div class="kbar">'+bands.map(([lo,hi])=>'<i style="left:'+pos(lo)+'%;width:max(2px,'+(pos(hi)-pos(lo))+'%)"></i>').join('')+'<em style="left:'+pos(value)+'%"></em></div>';
+  let protocol='icu', ratio=1, copy='';
+  const frac=(a,b)=>'<span class="kfrac"><span>'+a+'</span><span>'+b+'</span></span>';
+  function duration(hours) {
+    const seconds=Math.round(hours*3600);
+    const h=Math.floor(seconds/3600), m=Math.floor(seconds%3600/60), s=seconds%60;
+    return h+' ч '+m+' мин'+(s?' '+s+' с':'');
   }
   function render(change='') {
-    const method=val('method'), fixed=!review && method==='ratio', central=val('access')==='ЦВК';
-    const k=Number(val('k').replace(',','.')), bands=K.guideline(k,protocol);
-    const protocolName=el(protocol).textContent;
-    el('icu').setAttribute('aria-pressed',protocol==='icu');
-    el('aaha').setAttribute('aria-pressed',protocol==='aaha');
+    copy='';
+    el('copy').disabled=true;
+    el('feedback').textContent='';
+    el('messages').replaceChildren();
+    el('needed').textContent='—';el('amount').textContent='';
+    el('period').textContent='За '+val('hours')+' ч';
+    el('result').textContent='Введите массу пациента, калий крови и дозу.';
+    el('work').textContent='Заполните исходные данные.';
+    const central=val('access')==='ЦВК', protocolName=el(protocol).textContent;
+    for(const id of ['limit','osm-limit']) el(id).parentElement.hidden=!central;
     if(change==='k-percent') el('stock-osm').value='';
-    const maintaining=k>3.5;
-    if(change==='k-k')el('maintenance').checked=false;
-    show('maintenance',maintaining);
-    if(change==='k-k'||change==='k-maintenance'||change==='protocol'){
-      el('target').value=bands.length===1 && k>0 && (!maintaining||el('maintenance').checked)?bands[0][1].toFixed(2):'';
-    }
+    const k=Number(val('k').replace(',','.')), bands=K.guideline(k,protocol);
+    if(change==='k-k') el('maintenance').checked=false;
+    el('maintenance').parentElement.hidden=!(k>3.5);
+    const maintenance=el('maintenance').checked;
+    const guide=bands.map(b=>bandText(b)+doseUnit+' (K '+b[0]+' ммоль/л)').join(' / ');
     el('guide').hidden=!(k>0 && Number.isFinite(k));
-    el('guide').innerHTML='<div class="result-top">ОРИЕНТИР · '+protocolName+'</div>'+bands.map(b=>'<b>'+bandText(b)+unit+'</b><br><small>Калий крови '+esc(b[0])+' ммоль/л</small>').join('<br>')+(bands.length===2?'<p>Оцените оба соседних диапазона и выберите дозу вручную.</p>':'');
-    el('plan').setAttribute('aria-pressed',!review);el('check').setAttribute('aria-pressed',review);
-    el('reviewing').hidden=!review;el('planning').hidden=review;el('confirm').hidden=review;
-    show('limit',central);show('osm-limit',central);show('ratio',fixed);show('manualRatio',fixed&&val('ratio')==='manual');
-    el('ratio-note').hidden=!fixed;
-    show('step',fixed&&val('ratio')!=='auto');show('q',!fixed);show('manualQ',!fixed&&val('q')==='manual');show('hours',method==='time');
-    order='';report='';el('feedback').textContent='';el('copy').disabled=true;el('copy').hidden=review;
-    el('result').textContent='Введите параметры пациента и инфузии.';el('work').textContent='Заполните исходные данные.';
-    const errors=[],warnings=[],lines=['Протокол: '+protocolName];
-    let mathPassed=false;
+    el('guide').textContent=protocolName+' · '+guide+(bands.length>1?' · Выберите дозу вручную.':'');
+    if (['k-k','protocol','k-maintenance'].includes(change))
+      el('target').value=k>0 && bands.length===1 && (k<=3.5 || maintenance)?bands[0][1].toFixed(2):'';
+    if (!val('m').trim() && !val('k').trim()) return;
     try {
-      const p={m:n('m'),k:n('k'),percent:n('percent'),extra:n('extra',true),parallel:n('parallel',true),
-        upper:optional('upper')??Infinity,maxFlow:optional('maxFlow')??Infinity,maintenance:el('maintenance').checked,
-        protocol,limit:central?optional('limit'):60,osmLimit:central?optional('osm-limit'):600,
-        stockOsm:optional('stock-osm'),salineOsm:optional('saline-osm'),method,rates:pumpRates};
-      if((optional('low')??0)>=p.upper)throw Error('Проверьте порядок границ лабораторного интервала.');
-      if(!fixed)p.q=val('q')==='manual'?n('manualQ'):n('q');
-      const c=K.stock(p.percent),repeat=optional('repeat');
-      if(p.k>3.5 && !Number.isFinite(p.upper))errors.push('Для поддерживающего введения укажите верхний лабораторный референс.');
-      if(p.k>p.upper && !review && !val('target'))throw Error('Калий крови выше верхнего лабораторного референса.');
-      let r,parts=[],theory=null;
-      if(review) r=K.mixture(n('vk'),n('vn',true),p.q,p.m,c,p);
-      else {
-        Object.assign(p,{target:n('target'),volume:n('volume'),hours:n('hours'),step:n('step')});
-        if(fixed)p.ratio=val('ratio')==='manual'?n('manualRatio'):val('ratio')==='auto'?'auto':n('ratio');
-        ({r,parts,theory}=K.plan(p));
-      }
-      const a=K.audit(r,p);
-      errors.push(...a.errors);warnings.push(...a.warnings);
-      if(!review && parts.length>1)for(const {r:part} of parts){
-        const result=K.audit(part,p);
-        for(const key of ['errors','warnings'])for(const msg of result[key]) {
-          const list=key==='errors'?errors:warnings;
-          if(!list.includes(msg))list.push('Шприц '+f(part.v)+' мл. '+msg);
-        }
-      }
-      if(review && optional('planned')!==null && Math.abs(n('planned')-r.time)>1e-9)warnings.push('Плановое время '+f(n('planned'))+' ч расходится с фактическим.');
+      const p={m:number('m'),k:number('k'),percent:number('percent'),hours:number('hours'),protocol,ratio,maintenance};
+      p.upper=optional('upper')??Infinity;
+      if(!val('target') && k>p.upper) throw Error('Калий крови выше лабораторного референса.');
+      p.target=number('target');
+      const need=K.requirement(p.m,p.target,p.hours,p.percent);
+      el('needed').textContent=f(need.volume)+' мл';
+      el('amount').textContent=f(need.amount,4)+' ммоль калия · KCl '+f(p.percent)+'%';
+      if((optional('low')??0)>=p.upper) throw Error('Проверьте границы лабораторного интервала.');
+      Object.assign(p,{extra:number('extra',true),parallel:number('parallel',true),maxFlow:optional('maxFlow')??Infinity,
+        limit:central?optional('limit'):60,osmLimit:central?optional('osm-limit'):600,renal:val('renal'),
+        stockOsm:optional('stock-osm'),salineOsm:optional('saline-osm')});
+      const repeat=optional('repeat'), r=K.prepare(need,p), a=K.audit(r,p);
+      const bad=key=>a.exceeded.has(key);
       const stats=[
-        ['Скорость инфузии',f(r.q,5)+' мл/ч'],['Фактическая дозировка',d(r.dose)+unit],
-        ['Концентрация смеси',f(r.concentration,2)+' ммоль/л'],['Расчётная осмолярность',f(r.osmolarity,1)+' мОсм/л',p.osmLimit && r.osmolarity>p.osmLimit],
-        ['Продолжительность',formatDuration(r.time)],
-        ['Калий в смеси',f(r.amount,4)+' ммоль'],['Жидкостная нагрузка',f(r.q,5)+' мл/ч · '+f(r.fluid)+' мл/кг/ч'],
-        ['Калий в час',f(r.hourly,4)+' ммоль/ч'],['Суммарная дозировка',d(a.total)+unit],
-        ['Суммарная нагрузка',f(a.flow)+' мл/ч · '+f(a.flow/p.m)+' мл/кг/ч'],['Общий объём',f(r.v,5)+' мл']
+        ['Общий объём смеси',f(r.v)+' мл'],
+        ['Фактическая доза',f(r.dose,3)+doseUnit,r.dose>.5],
+        ['Фактическое время',duration(r.time)],
+        ['Концентрация смеси',f(r.concentration,1)+' ммоль/л',bad('concentration')],
+        ['Расчётная осмолярность',f(r.osmolarity,1)+' мОсм/л',bad('osmolarity')],
+        ['Жидкостная нагрузка',f(r.fluid)+' мл/кг/ч',r.q>p.maxFlow]
       ];
-      if(review && protocol==='icu' && (!maintaining || p.maintenance) && p.k<=p.upper) {
-        const idealRate=p.m*bands[0][1]*r.v/r.amount;
-        stats.push(['Скорость для ориентира ОРИТ',f(idealRate,3)+' мл/ч']);
-      }
-      if(p.osmLimit)stats.push(['Лимит осмолярности '+val('access'),f(p.osmLimit)+' мОсм/л']);
-      if(p.limit)stats.push(['Лимит '+val('access'),f(p.limit)+' ммоль/л']);
-      if(!review)stats.push(['Выбранная дозировка',d(p.target)+unit]);
-      if(theory!==null)stats.push(['Скорость до округления',f(theory,4)+' мл/ч']);
-      const preparations=method==='time'&&!review?parts.map(({count,r:s})=>count+' × '+f(s.v)+' мл — KCl '+f(s.vk)+' мл + NaCl '+f(s.vn,5)+' мл; доза '+d(s.dose)+unit+', '+f(s.osmolarity,1)+' мОсм/л'):[];
-      lines.push('Масса: '+f(p.m,6)+' кг','Калий крови: '+val('k')+' ммоль/л','Доступ: '+val('access'),
-        'KCl '+f(p.percent)+'% — '+f(r.vk,6)+' мл','NaCl 0,9% — '+f(r.vn,6)+' мл',...stats.map(([a,b])=>a+' — '+b),...preparations,
-        'Параллельные инфузии: '+f(p.parallel)+' мл/ч, другие источники калия: '+f(p.extra)+' ммоль/ч',
-        'Ориентир '+protocolName+': '+bands.map(b=>bandText(b)+unit).join(' / '));
-      if(p.stockOsm!==null)lines.push('Осмолярность KCl по маркировке: '+f(p.stockOsm,5)+' мОсм/л.');
-      if(p.salineOsm!==null)lines.push('Осмолярность NaCl по маркировке: '+f(p.salineOsm,5)+' мОсм/л.');
-      if(Number.isFinite(p.maxFlow))lines.push('Лимит жидкости '+f(p.maxFlow)+' мл/ч.');
-      if(repeat)lines.push('Повторный контроль через '+f(repeat)+' ч.');
-      el('result').innerHTML='<div class="result-top">'+(review?'ПРОВЕРКА НАЗНАЧЕНИЯ':'ПРИГОТОВЛЕНИЕ СМЕСИ')+'</div>'+
-        [['Хлорид калия',r.vk],['NaCl 0,9%',r.vn]].map(([label,num])=>'<div class="volume-row"><span>'+label+'</span><strong>'+f(num,5)+' <small>мл</small></strong></div>').join('')+
-        '<div class="kbar"><i style="width:'+100*r.vk/r.v+'%"></i></div><div class="kstats">'+stats.map(([a,b,exceeded])=>'<div><span>'+a+'</span><b'+(exceeded?' class="kerror"':'')+'>'+b+'</b></div>').join('')+'</div>'+preparations.map(s=>'<p>'+s+'</p>').join('')+
-        (review?'<hr>'+scale('Доза инфузии, ммоль/кг/ч',r.dose,.5,bands.map(b=>b.slice(1)))+(p.limit?scale('Концентрация, ммоль/л',r.concentration,p.limit,[[p.limit,p.limit]]):''):'');
-      const frac=(a,b)=>'<span class="kfrac"><span>'+a+'</span><span>'+b+'</span></span>';
+      if(p.extra || bad('dose')) stats.push(['Суммарная доза',f(a.total,3)+doseUnit,bad('dose')]);
+      if(p.parallel || bad('flow')) stats.push(['Суммарная нагрузка',f(a.flow)+' мл/ч · '+f(a.flow/p.m)+' мл/кг/ч',bad('flow')]);
+      const volumes=[['Хлорид калия',r.vk],['NaCl 0,9%',r.vn]];
+      el('result').innerHTML=volumes.map(([name,value])=>'<div class="volume-row"><span>'+name+'</span><strong>'+f(value)+' <small>мл</small></strong></div>').join('')+
+        '<div class="kbar"><i style="width:'+100*r.vk/r.v+'%"></i></div>'+
+        '<div class="volume-row"><span>Скорость инфузии</span><strong'+(r.q>p.maxFlow?' class="kerror"':'')+'>'+f(r.q)+' <small>мл/ч</small></strong></div>'+
+        '<div class="kstats">'+stats.map(([name,value,exceeded])=>'<div><span>'+name+'</span><b'+(exceeded?' class="kerror"':'')+'>'+value+'</b></div>').join('')+'</div>';
+      const messages=[...a.errors.map(s=>['kerror',s]),...a.warnings.map(s=>['kwarn',s])];
+      if (!messages.length) messages.push(['kgood','Математические проверки пройдены']);
+      el('messages').innerHTML=messages.map(([cls,msg])=>'<p class="'+cls+'">'+esc(msg)+'</p>').join('');
       el('work').innerHTML=[
-        'C = '+frac(p.percent+' × 10','74,55')+' = '+f(c,6)+' ммоль/мл',
-        ...(!review?['K в час = '+f(p.m)+' × '+f(p.target)+' = '+f(p.m*p.target,5)+' ммоль/ч',
-          ...(method==='time'?['V = '+f(r.q)+' × '+f(p.hours)+' = '+f(r.v)+' мл']:[]),
-          ...(fixed && p.ratio==='auto'?['Qmin = '+frac(f(p.m*p.target,5)+' × 1000',f(p.limit))+' = '+f(K.minimumRate(p.m,p.target,p.limit))+' мл/ч']:[]),
-          fixed && p.ratio!=='auto'?'Vк = '+frac(f(p.volume),'1 + '+f(p.ratio))+' мл; Q = '+frac(f(p.m*p.target,5)+' × (1 + '+f(p.ratio)+')',f(c,6))+' мл/ч':
-          'Vк = '+frac(f(p.m*p.target,5)+' × '+f(r.v),f(c,6)+' × '+f(r.q))+' мл до округления набора',
-          'V NaCl = '+f(r.v)+' − '+f(r.vk)+' = '+f(r.vn,5)+' мл']:[]),
-        'K смеси = '+f(r.vk)+' × '+f(c,6)+' = '+f(r.amount,5)+' ммоль',
-        'C смеси = '+frac(f(r.amount,5)+' × 1000',f(r.v))+' = '+f(r.concentration)+' ммоль/л',
-        'Osm = '+frac(f(p.stockOsm??K.stockOsmolarity(c),3)+' × '+f(r.vk,5)+' + '+f(p.salineOsm??308)+' × '+f(r.vn,5),f(r.v,5))+' = '+f(r.osmolarity,2)+' мОсм/л',
-        'D факт = '+frac(f(r.amount,5)+' × '+f(r.q),f(r.v)+' × '+f(p.m))+' = '+d(r.dose)+unit,
-        'T = '+frac(f(r.v),f(r.q))+' = '+formatDuration(r.time),
-        'F = '+frac(f(r.q),f(p.m))+' = '+f(r.fluid)+' мл/кг/ч'
+        'C = '+frac(f(p.percent)+' × 10','74,55')+' = '+f(need.c,6)+' ммоль/мл',
+        'K = '+f(p.m)+' × '+f(p.target)+' × '+p.hours+' = '+f(need.amount,5)+' ммоль',
+        'V KCl = '+frac(f(need.amount,5),f(need.c,6))+' ≈ '+f(need.volume,5)+' мл',
+        'V NaCl = '+f(need.volume,5)+' × '+ratio+' ≈ '+f(r.vn)+' мл',
+        'Q = '+frac(f(need.volume,5)+' × (1 + '+ratio+')',p.hours)+' ≈ '+f(r.idealRate,5)+' мл/ч; после округления '+f(r.q)+' мл/ч',
+        'После набора V = '+f(r.vk)+' + '+f(r.vn)+' = '+f(r.v)+' мл',
+        'C смеси = '+frac(f(r.vk)+' × '+f(need.c,6)+' × 1000',f(r.v))+' ≈ '+f(r.concentration,1)+' ммоль/л',
+        'Osm до округления = '+frac(f(p.stockOsm??need.c*2000,4)+' + '+f(p.salineOsm??308)+' × '+ratio,1+ratio)+' ≈ '+f(((p.stockOsm??need.c*2000)+(p.salineOsm??308)*ratio)/(1+ratio),1)+' мОсм/л',
+        'Osm после набора = '+frac(f(p.stockOsm??need.c*2000,4)+' × '+f(r.vk)+' + '+f(p.salineOsm??308)+' × '+f(r.vn),f(r.v))+' ≈ '+f(r.osmolarity,1)+' мОсм/л',
+        'D факт = '+frac(f(r.amount,5)+' × '+f(r.q),f(r.v)+' × '+f(p.m))+' ≈ '+f(r.dose,3)+doseUnit,
+        'T факт = '+frac(f(r.v),f(r.q))+' ≈ '+duration(r.time),
+        'F = '+frac(f(r.q),f(p.m))+' ≈ '+f(r.fluid)+' мл/кг/ч'
       ].map(s=>'<p>'+s+'</p>').join('');
-      mathPassed=!errors.length && !warnings.length;
-      if(!errors.length && !review && checks.every(c=>c.checked) && el('renal').selectedIndex===1){
-        order=['Коррекция гипокалиемии',...lines,...warnings,document.querySelector('#panel-k > .kwarn').textContent].join('\n');el('copy').disabled=false;
-      }
-      if(el('renal').selectedIndex!==1)warnings.push('Проверьте диурез и функцию почек в расширенных параметрах. Статус: '+val('renal')+'.');
-      if(!review&&!checks.every(c=>c.checked))warnings.push('Для копирования назначения заполните подтверждения врача.');
-    } catch(e){errors.push(e.message);}
-    report=['Отчёт проверки · не является назначением',...lines,...errors,...warnings].join('\n');
-    el('messages').replaceChildren(...[...(mathPassed?[['kgood','Математические проверки пройдены']]:[]),...errors.map(s=>['kerror',s]),...warnings.map(s=>['kwarn',s])].map(([cls,s])=>{const p=document.createElement('p');p.className=cls;p.textContent=s;return p;}));
-    el('report').hidden=!review&&!errors.length;
+      const heading=a.exceeded.size?'ПРЕВЫШЕНИЕ ЛИМИТОВ — НЕ ДЛЯ НАЗНАЧЕНИЯ':
+        a.errors.length?'ОГРАНИЧЕНИЯ НЕ ПОДТВЕРЖДЕНЫ — НЕ ДЛЯ НАЗНАЧЕНИЯ':'Математический расчёт коррекции гипокалиемии';
+      copy=[heading,...a.errors,'Протокол: '+protocolName,'Масса: '+val('m')+' кг · калий крови: '+val('k')+' ммоль/л',
+        'Целевая доза: '+f(p.target)+doseUnit+' · период: '+p.hours+' ч',
+        'Потребность в KCl '+f(p.percent)+'%: '+f(need.volume)+' мл ('+f(need.amount,4)+' ммоль)',
+        'Доступ: '+val('access')+' · разведение KCl : NaCl — 1:'+ratio,
+        ...volumes.map(([label,v])=>label+' — '+f(v)+' мл'),'Скорость инфузии — '+f(r.q)+' мл/ч',
+        ...stats.map(([label,value])=>label+' — '+value),'Другие источники калия: '+f(p.extra)+' ммоль/ч · параллельные инфузии: '+f(p.parallel)+' мл/ч',
+        'Ориентир: '+guide,
+        ...(p.stockOsm!==null?['KCl по маркировке: '+f(p.stockOsm)+' мОсм/л']:[]),
+        ...(p.salineOsm!==null?['NaCl по маркировке: '+f(p.salineOsm)+' мОсм/л']:[]),
+        ...(repeat?['Повторный контроль через '+f(repeat)+' ч']:[]),...a.warnings].join('\n');
+      el('copy').disabled=false;
+    } catch(error) {
+      const message=document.createElement('p');
+      message.className='kerror';message.textContent=error.message;el('messages').replaceChildren(message);
+    }
   }
-  function reset(){checks.forEach(c=>c.checked=false);}
-  for (const id of ['icu','aaha']) el(id).onclick=()=>{
-    if (protocol===id) return;
-    protocol=id;reset();render('protocol');
+  for(const id of ['icu','aaha']) el(id).onclick=()=>{
+    if(protocol===id) return;
+    protocol=id;
+    for(const key of ['icu','aaha']) el(key).setAttribute('aria-pressed',key===protocol);
+    render('protocol');
   };
-  for(const id of ['plan','check'])el(id).onclick=()=>{review=id==='check';reset();render();};
-  document.getElementById('panel-k').oninput=e=>{if(!checks.includes(e.target))reset();render(e.target.id);};
-  el('copy').onclick=()=>{render();if(order)copyText(order,el('feedback'));};
-  el('report').onclick=()=>{render();copyText(report,el('feedback'));};
+  const buttons=el('ratios').querySelectorAll('button');
+  for(const button of buttons) button.onclick=()=>{
+    ratio=Number(button.dataset.ratio);
+    for(const item of buttons) item.setAttribute('aria-pressed',item===button);
+    render();
+  };
+  document.getElementById('panel-k').oninput=e=>render(e.target.id);
+  el('copy').onclick=()=>{render();if(copy)copyText(copy,el('feedback'));};
   render();
 })();
 </script></body></html>
