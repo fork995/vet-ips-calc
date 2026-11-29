@@ -44,7 +44,7 @@ with sync_playwright() as runner:
         page.set_viewport_size({'width':width,'height':844})
         for protocol in ['icu','aaha']:
             click('#k-'+protocol)
-            assert text('dose-source') == ('По локальной таблице отделения „Стартовая скорость инфузии 4% KCl“ (Павлюченко А. Ю.).' if protocol=='icu' else 'По рекомендациям AAHA 2024, раздел 5, таблица 11.')
+            assert field('dose-source').text_content() == ('По локальной таблице отделения „Стартовая скорость инфузии 4% KCl“ (Павлюченко А. Ю.).' if protocol=='icu' else 'По рекомендациям AAHA 2024, раздел 5, таблица 11.')
             need=text('needed')
             dose=field('target').input_value()
             for i in range(1,5):
@@ -93,11 +93,14 @@ with sync_playwright() as runner:
     field('maintenance').check();assert field('target').input_value()=='0.05'
     fill('upper','3,9');assert 'выше лабораторного' in text('messages')
     fill('m','0');assert field('copy').is_disabled() and text('needed')=='—'
-    fill('m','6,65');details('Рекомендации и референсы')
+    fill('m','6,65');details('Рекомендации')
     assert field('table').is_visible()
     reference=page.locator('#k-table').locator('..')
-    assert reference.locator('table').count()==2 and reference.locator('p').count()==1 and reference.locator('a').count()==0
+    assert reference.locator('table').count()==2 and reference.locator('p').count()==2 and reference.locator('a').count()==0
     assert all(x in reference.inner_text() for x in ['0,53655', '1,00604', '1,34138'])
+    assert page.locator('#panel-k summary',has_text='Рекомендации').count()==1
+    assert page.locator('.k-dose-help summary').bounding_box()['y'] > field('target').bounding_box()['y']
+    details('Рекомендации');assert not field('table').is_visible()
     details('Как получен');assert field('work').locator('.kfrac').count()>0
     context.set_offline(True)
     saved=context.new_page()
