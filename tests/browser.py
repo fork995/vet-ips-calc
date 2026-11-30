@@ -64,6 +64,9 @@ with sync_playwright() as runner:
             page.screenshot(path=root/'screenshots'/'review.png',full_page=True)
     click('#k-icu');ratio(1)
     assert field('result').locator('.kerror').count()==2
+    assert 'Рекомендуемая осмолярность не более 600 мОсм/л' in text('messages')
+    assert 'Максимальная концентрация не более 60 ммоль/л' in text('messages')
+    assert 'Превышен лимит концентрации' not in text('messages') and 'Превышен лимит осмолярности' not in text('messages')
     failed=clipboard()
     assert failed.startswith('ПРЕВЫШЕНИЕ ЛИМИТОВ') and 'НЕ ДЛЯ НАЗНАЧЕНИЯ' in failed
     assert 'лимит осмолярности' in failed and 'лимит концентрации' in failed
@@ -72,6 +75,7 @@ with sync_playwright() as runner:
     assert clipboard().startswith('ОГРАНИЧЕНИЯ НЕ ПОДТВЕРЖДЕНЫ')
     details('Расширенные')
     fill('limit','300');fill('osm-limit','700')
+    assert 'не более 700 мОсм/л' in text('messages') and 'не более 300 ммоль/л' in text('messages')
     assert 'Математические проверки пройдены' in text('messages')
     assert clipboard().startswith('Математический расчёт')
     ratio(4)

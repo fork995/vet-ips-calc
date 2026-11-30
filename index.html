@@ -84,7 +84,7 @@
 .kbar{height:7px;background:#61566c;border-radius:8px;position:relative;margin:10px 0 14px}
 .kbar i{position:absolute;height:100%;background:#c4a4f5;border-radius:4px}.kbar em{position:absolute;height:13px;width:3px;background:white;top:-3px;transform:translateX(-50%)}
 #panel-k .copy:enabled{background:#c4a4f5;color:#261a36}
-.kwarn,.kerror,.kgood{font-size:13px;line-height:1.5}.kwarn{color:#f2bc78}.kerror{color:#ff9d92}.kgood{color:#77c4a5}
+.kwarn,.kerror,.kgood,.k-limits{font-size:13px;line-height:1.5}.k-limits{color:#a0adb4}.kwarn{color:#f2bc78}.kerror{color:#ff9d92}.kgood{color:#77c4a5}
 #panel-k .kcheck{display:flex;align-items:center;flex-wrap:nowrap;justify-content:flex-start;min-height:44px}.kcheck input{flex:none;accent-color:#c4a4f5}
 #panel-k a{color:#c4a4f5}#panel-k th,#panel-k td{text-align:left;padding:3px 6px}.kfrac{display:inline-grid;vertical-align:middle;text-align:center}.kfrac span:first-child{border-bottom:1px solid}
 </style></head><body><main><header class="site-head"><div class="site-brand"><span class="site-plus" aria-hidden="true">＋</span><div class="site-words"><div class="site-name"><b>Вет</b><span> · калькулятор</span></div><div class="site-sub">Ветеринарный калькулятор</div></div></div><span class="site-current" id="current-calculator">ИПС</span></header><nav class="topnav" aria-label="Калькуляторы"><button type="button" class="navcard nav-ips" data-tab="ips" aria-pressed="true"><span class="ic" aria-hidden="true"><svg width="22" height="24" viewBox="0 0 24 28" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 1v3M5 4h14v17H5zM12 21v4c0 1 1 2 3 2" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M6 13h12v7H6z" fill="currentColor" opacity=".35"/></svg></span><span class="navtext"><b>ИПС</b><small>Инфу&shy;зионная терапия</small></span></button><button type="button" class="navcard nav-rer" data-tab="rer" aria-pressed="false"><span class="ic" aria-hidden="true">◕</span><span class="navtext"><b>RER · ЭП</b><small>Расчёт рациона</small></span></button><button type="button" class="navcard nav-k" data-tab="k" aria-pressed="false"><span class="ic" aria-hidden="true">K⁺</span><span class="navtext"><b>Калий</b><small>Коррекция</small></span></button><button type="button" class="navcard nav-pep" data-tab="pep" aria-pressed="false"><span class="ic" aria-hidden="true">⌬</span><span class="navtext"><b>ПЭП</b><small>Парен&shy;тераль&shy;ное питание</small></span></button></nav><div class="panel active" id="panel-ips">
@@ -564,8 +564,11 @@ const Potassium = (() => {
         '<div class="kbar"><i style="width:'+100*r.vk/r.v+'%"></i></div>'+
         '<div class="volume-row"><span>Скорость инфузии</span><strong'+(r.q>p.maxFlow?' class="kerror"':'')+'>'+f(r.q)+' <small>мл/ч</small></strong></div>'+
         '<div class="kstats">'+stats.map(([name,value,exceeded])=>'<div><span>'+name+'</span><b'+(exceeded?' class="kerror"':'')+'>'+value+'</b></div>').join('')+'</div>';
-      const messages=[...a.errors.map(s=>['kerror',s]),...a.warnings.map(s=>['kwarn',s])];
-      if (!messages.length) messages.push(['kgood','Математические проверки пройдены']);
+      const limits='Рекомендуемая осмолярность '+(p.osmLimit===null?'не задана':'не более '+f(p.osmLimit,6)+' мОсм/л')+
+        ' · Максимальная концентрация '+(p.limit===null?'не задана':'не более '+f(p.limit,6)+' ммоль/л')+'.';
+      const errors=a.errors.filter(s=>!s.startsWith('Превышен лимит концентрации (') && !s.startsWith('Превышен лимит осмолярности ('));
+      const messages=[['k-limits',limits],...errors.map(s=>['kerror',s]),...a.warnings.map(s=>['kwarn',s])];
+      if (!a.errors.length && !a.warnings.length) messages.push(['kgood','Математические проверки пройдены']);
       el('messages').innerHTML=messages.map(([cls,msg])=>'<p class="'+cls+'">'+esc(msg)+'</p>').join('');
       el('work').innerHTML=[
         'C = '+frac(f(p.percent)+' × 10','74,55')+' = '+f(need.c,6)+' ммоль/мл',
